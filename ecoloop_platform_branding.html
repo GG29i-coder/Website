@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoLoop | Waste Less. Live Green.</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              200: '#bbf7d0',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#166534',
+              900: '#0f5132',
+              dark: '#0a3822',
+            },
+            slate: {
+              850: '#121e2e',
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+    }
+    .custom-shadow {
+      box-shadow: 0 10px 30px -5px rgba(16, 185, 129, 0.08), 0 4px 12px -2px rgba(0, 0, 0, 0.03);
+    }
+    .custom-shadow-lg {
+      box-shadow: 0 20px 40px -15px rgba(15, 81, 50, 0.12), 0 8px 20px -6px rgba(0, 0, 0, 0.04);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #0f5132 0%, #10b981 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gradient-bg {
+      background: linear-gradient(135deg, #0f5132 0%, #166534 50%, #047857 100%);
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #F1F5F9;
+      border-radius: 8px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 8px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+  </style>
+</head>
+<body class="antialiased text-slate-800 bg-slate-50 flex flex-col min-h-screen selection:bg-brand-100 selection:text-brand-900">
+
+  <!-- Top Bar Notice for Local Startup Vibe -->
+  <div class="bg-brand-900 text-brand-100 text-xs sm:text-sm py-2 px-4 text-center font-medium flex items-center justify-center gap-2">
+    <span class="bg-brand-500/20 text-brand-200 px-2 py-0.5 rounded-full text-xs border border-brand-500/30 font-semibold uppercase tracking-wider">Now Live</span>
+    <span>Serving local residential RWAs, shops, offices & educational institutions across the city!</span>
+    <a href="#pickup" class="underline hover:text-white transition-colors ml-1 font-semibold">Book First Service →</a>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100 transition-all duration-200" id="main-header">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-2.5 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-900 to-brand-500 flex items-center justify-center text-white shadow-md shadow-brand-500/20 group-hover:scale-105 transition-transform">
+            <i data-lucide="recycle" class="w-6 h-6 stroke-[2.5]"></i>
+          </div>
+          <div class="flex flex-col">
+            <div class="flex items-center gap-1.5">
+              <span class="text-2xl font-extrabold tracking-tight text-slate-900">Eco<span class="text-brand-600">Loop</span></span>
+              <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-brand-50 text-brand-800 border border-brand-200">IN</span>
+            </div>
+            <span class="text-[10px] font-medium tracking-wider text-slate-500 -mt-1 uppercase">Waste Less. Live Green.</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden xl:flex items-center space-x-1 lg:space-x-4">
+          <a href="#about" class="px-3 py-2 text-sm font-semibold text-slate-600 hover:text-brand-700 hover:bg-brand-50/50 rounded-lg transition-all">About Us</a>
+          <a href="#services" class="px-3 py-2 text-sm font-semibold text-slate-600 hover:text-brand-700 hover:bg-brand-50/50 rounded-lg transition-all">Services</a>
+          <a href="#how-it-works" class="px-3 py-2 text-sm font-semibold text-slate-600 hover:text-brand-700 hover:bg-brand-50/50 rounded-lg transition-all">How It Works</a>
+          <a href="#segregation" class="px-3 py-2 text-sm font-semibold text-slate-600 hover:text-brand-700 hover:bg-brand-50/50 rounded-lg transition-all">Segregation Guide</a>
+          <a href="#impact" class="px-3 py-2 text-sm font-semibold text-slate-600 hover:text-brand-700 hover:bg-brand-50/50 rounded-lg transition-all">Impact</a>
+          <a href="#community" class="px-3 py-2 text-sm font-semibold text-slate-600 hover:text-brand-700 hover:bg-brand-50/50 rounded-lg transition-all">Community</a>
+          <a href="#branding-hub" class="px-3 py-2 text-sm font-semibold text-brand-700 bg-brand-50 border border-brand-200/60 rounded-lg transition-all flex items-center gap-1.5">
+            <i data-lucide="share-2" class="w-3.5 h-3.5"></i> Social Branding
+          </a>
+        </nav>
+
+        <!-- CTA Buttons & Mobile Toggle -->
+        <div class="flex items-center gap-3">
+          <a href="#pickup" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-brand-800 hover:bg-brand-900 transition-all duration-200 shadow-md hover:shadow-lg shadow-brand-900/20 active:scale-95">
+            <i data-lucide="truck" class="w-4 h-4 mr-2"></i> Book Pickup
+          </a>
+          <button id="mobile-menu-btn" class="xl:hidden p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 focus:outline-none" aria-label="Toggle Navigation Menu">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden xl:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-2">
+      <a href="#about" class="mobile-nav-link block px-3 py-2 rounded-lg text-base font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-800">About Us</a>
+      <a href="#services" class="mobile-nav-link block px-3 py-2 rounded-lg text-base font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-800">Our Services</a>
+      <a href="#how-it-works" class="mobile-nav-link block px-3 py-2 rounded-lg text-base font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-800">How It Works</a>
+      <a href="#segregation" class="mobile-nav-link block px-3 py-2 rounded-lg text-base font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-800">Segregation Guide</a>
+      <a href="#impact" class="mobile-nav-link block px-3 py-2 rounded-lg text-base font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-800">Impact Dashboard</a>
+      <a href="#community" class="mobile-nav-link block px-3 py-2 rounded-lg text-base font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-800">Community Drives</a>
+      <a href="#branding-hub" class="mobile-nav-link block px-3 py-2 rounded-lg text-base font-semibold text-brand-800 bg-brand-50">Social Media Branding Hub</a>
+      <a href="#pickup" class="mobile-nav-link block w-full text-center px-4 py-3 rounded-xl font-bold text-white bg-brand-800 hover:bg-brand-900 mt-4">Book a Pickup Now</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden pt-8 pb-16 lg:py-24 bg-gradient-to-b from-brand-50/60 via-slate-50 to-white">
+    <!-- Subtle Background Graphic Elements -->
+    <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-brand-200/40 blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-emerald-200/30 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Hero Text content -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-100/80 border border-brand-200 text-brand-900 text-xs sm:text-sm font-bold">
+            <i data-lucide="sparkles" class="w-4 h-4 text-brand-600"></i>
+            <span>Local Circular Waste Startup in India</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
+            <span class="block">Waste Less.</span>
+            <span class="gradient-text block">Live Green.</span>
+          </h1>
+
+          <p class="text-lg sm:text-xl text-slate-600 font-normal max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            Smart, reliable, and responsible waste management solutions designed for households, offices, shops, schools, and communities across India.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="#pickup" class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-4 rounded-xl text-base font-bold text-white bg-brand-800 hover:bg-brand-900 shadow-lg shadow-brand-900/25 hover:shadow-xl transition-all duration-200 active:scale-95 group">
+              <span>Book a Pickup</span>
+              <i data-lucide="arrow-right" class="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform"></i>
+            </a>
+            <a href="#community" class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-4 rounded-xl text-base font-bold text-brand-900 bg-white border border-slate-200 hover:bg-brand-50 hover:border-brand-200 shadow-sm transition-all duration-200">
+              <i data-lucide="users" class="w-5 h-5 mr-2 text-brand-600"></i>
+              <span>Join Green Movement</span>
+            </a>
+          </div>
+
+          <!-- Trust Badges -->
+          <div class="pt-6 border-t border-slate-200/80 grid grid-cols-3 gap-4 text-center lg:text-left">
+            <div class="space-y-0.5">
+              <p class="text-2xl font-extrabold text-slate-900">100%</p>
+              <p class="text-xs text-slate-500 font-medium">Safe Segregation</p>
+            </div>
+            <div class="space-y-0.5">
+              <p class="text-2xl font-extrabold text-slate-900">Zero</p>
+              <p class="text-xs text-slate-500 font-medium">Landfill Target</p>
+            </div>
+            <div class="space-y-0.5">
+              <p class="text-2xl font-extrabold text-slate-900">24/7</p>
+              <p class="text-xs text-slate-500 font-medium">WhatsApp Booking</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Hero Visual / Dashboard Preview Card -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative mx-auto max-w-md lg:max-w-none">
+            <!-- Modern Styled Hero Visual Card -->
+            <div class="bg-white rounded-3xl p-6 shadow-2xl border border-slate-100 relative overflow-hidden">
+              <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+                <div class="flex items-center gap-3">
+                  <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                  <div class="w-3 h-3 rounded-full bg-amber-400"></div>
+                  <div class="w-3 h-3 rounded-full bg-emerald-400"></div>
+                  <span class="text-xs font-semibold text-slate-400 ml-2">EcoLoop Smart Operations</span>
+                </div>
+                <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-800">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse mr-1.5"></span> Live Tracking
+                </span>
+              </div>
+
+              <!-- Interactive Collection Workflow Mockup -->
+              <div class="mt-5 space-y-4">
+                
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100 flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">
+                      <i data-lucide="home" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                      <p class="text-sm font-bold text-slate-900">Doorstep Collection</p>
+                      <p class="text-xs text-slate-500">Scheduled for Today, 10:30 AM</p>
+                    </div>
+                  </div>
+                  <span class="text-xs font-bold text-brand-700 bg-brand-100 px-2.5 py-1 rounded-lg">Verified</span>
+                </div>
+
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100 flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold">
+                      <i data-lucide="layers" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                      <p class="text-sm font-bold text-slate-900">4-Way Segregation</p>
+                      <p class="text-xs text-slate-500">Wet • Dry • E-Waste • Hazardous</p>
+                    </div>
+                  </div>
+                  <span class="text-xs font-bold text-amber-700 bg-amber-100 px-2.5 py-1 rounded-lg">In Progress</span>
+                </div>
+
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100 flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold">
+                      <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                      <p class="text-sm font-bold text-slate-900">Recovery & Recycling</p>
+                      <p class="text-xs text-slate-500">Sent to authorized processing units</p>
+                    </div>
+                  </div>
+                  <span class="text-xs font-bold text-blue-700 bg-blue-100 px-2.5 py-1 rounded-lg">88% Recovery</span>
+                </div>
+
+              </div>
+
+              <!-- Quick Quote / Micro Interaction -->
+              <div class="mt-6 pt-4 border-t border-slate-100 bg-gradient-to-r from-brand-900 to-brand-800 p-4 rounded-2xl text-white flex items-center justify-between">
+                <div>
+                  <p class="text-xs text-brand-200">Got bulk or local RWA waste?</p>
+                  <p class="text-sm font-bold">Get Instant WhatsApp Quote</p>
+                </div>
+                <a href="https://wa.me/919876543210?text=Hi%20EcoLoop,%20I%20want%20to%20know%20more%20about%20waste%20pickup" target="_blank" class="w-9 h-9 bg-emerald-500 hover:bg-emerald-400 text-white rounded-xl flex items-center justify-center shadow-md transition-all">
+                  <i data-lucide="message-circle" class="w-5 h-5"></i>
+                </a>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us Section -->
+  <section id="about" class="py-20 bg-white border-y border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-brand-700 bg-brand-50 border border-brand-200 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">About EcoLoop</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3 tracking-tight">Solving Local Waste Issues with Smart Circularity</h2>
+        <p class="text-slate-600 text-base sm:text-lg mt-4">
+          EcoLoop is built to revolutionize how Indian neighborhoods, commercial hubs, and institutions handle daily waste—moving away from open dumps to structured, responsible recovery.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Story Card 1 -->
+        <div class="bg-slate-50 p-8 rounded-3xl border border-slate-200/80 hover:border-brand-300 hover:shadow-xl transition-all duration-300">
+          <div class="w-12 h-12 rounded-2xl bg-brand-800 text-white flex items-center justify-center mb-6 shadow-md shadow-brand-900/20">
+            <i data-lucide="target" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-3">Our Mission</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            To make segregated waste collection and recycling accessible, dependable, and rewarding for every household, commercial space, and school in our community.
+          </p>
+        </div>
+
+        <!-- Story Card 2 -->
+        <div class="bg-slate-50 p-8 rounded-3xl border border-slate-200/80 hover:border-brand-300 hover:shadow-xl transition-all duration-300">
+          <div class="w-12 h-12 rounded-2xl bg-brand-800 text-white flex items-center justify-center mb-6 shadow-md shadow-brand-900/20">
+            <i data-lucide="shield-check" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-3">100% Transparency</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Every kilo of waste collected by EcoLoop is systematically sorted. Dry recyclables reach verified micro-recyclers, wet waste is composted, and e-waste is safely decommissioned.
+          </p>
+        </div>
+
+        <!-- Story Card 3 -->
+        <div class="bg-slate-50 p-8 rounded-3xl border border-slate-200/80 hover:border-brand-300 hover:shadow-xl transition-all duration-300">
+          <div class="w-12 h-12 rounded-2xl bg-brand-800 text-white flex items-center justify-center mb-6 shadow-md shadow-brand-900/20">
+            <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-3">Community-First</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            We partner with local RWAs, youth groups, and schools to run clean-up drives and segregation workshops, creating cleaner neighborhoods for all.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Our Services Section -->
+  <section id="services" class="py-20 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+        <div>
+          <span class="text-brand-700 bg-brand-100/80 border border-brand-200 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Tailored Solutions</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3 tracking-tight">Our Core Services</h2>
+          <p class="text-slate-600 text-base mt-2 max-w-xl">Comprehensive waste management tailored for residential units, business establishments, and civic initiatives.</p>
+        </div>
+        <a href="#pickup" class="inline-flex items-center text-brand-800 font-bold hover:text-brand-600 transition-colors">
+          <span>Need custom bulk collection?</span>
+          <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+        </a>
+      </div>
+
+      <!-- Services Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <!-- Service 1 -->
+        <div class="bg-white p-8 rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-800 flex items-center justify-center mb-6 group-hover:bg-brand-800 group-hover:text-white transition-colors">
+              <i data-lucide="home" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">Household Waste Collection</h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-6">Punctual daily or scheduled doorstep collection of segregated wet and dry waste for apartments, houses, and housing societies.</p>
+          </div>
+          <button onclick="openServiceModal('Household Waste Collection')" class="text-xs font-bold text-brand-800 uppercase tracking-wider flex items-center group-hover:translate-x-1 transition-transform">
+            Learn More & Schedule <i data-lucide="chevron-right" class="w-4 h-4 ml-1"></i>
+          </button>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="bg-white p-8 rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-800 flex items-center justify-center mb-6 group-hover:bg-brand-800 group-hover:text-white transition-colors">
+              <i data-lucide="building-2" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">Commercial Waste Solutions</h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-6">Customized bulk waste pickups for offices, retail stores, restaurants, tech parks, and commercial complexes with compliance reporting.</p>
+          </div>
+          <button onclick="openServiceModal('Commercial Waste Solutions')" class="text-xs font-bold text-brand-800 uppercase tracking-wider flex items-center group-hover:translate-x-1 transition-transform">
+            Learn More & Schedule <i data-lucide="chevron-right" class="w-4 h-4 ml-1"></i>
+          </button>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="bg-white p-8 rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-800 flex items-center justify-center mb-6 group-hover:bg-brand-800 group-hover:text-white transition-colors">
+              <i data-lucide="layers" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">Waste Segregation Programs</h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-6">On-site color-coded bin installation, staff training, and segregation audits to ensure maximum resource recovery at source.</p>
+          </div>
+          <button onclick="openServiceModal('Waste Segregation Setup')" class="text-xs font-bold text-brand-800 uppercase tracking-wider flex items-center group-hover:translate-x-1 transition-transform">
+            Learn More & Schedule <i data-lucide="chevron-right" class="w-4 h-4 ml-1"></i>
+          </button>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="bg-white p-8 rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-800 flex items-center justify-center mb-6 group-hover:bg-brand-800 group-hover:text-white transition-colors">
+              <i data-lucide="rotate-ccw" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">Recycling & Material Recovery</h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-6">Ethical processing of paper, cardboard, plastics, metals, and glass through authorized environmental recyclers.</p>
+          </div>
+          <button onclick="openServiceModal('Recycling Services')" class="text-xs font-bold text-brand-800 uppercase tracking-wider flex items-center group-hover:translate-x-1 transition-transform">
+            Learn More & Schedule <i data-lucide="chevron-right" class="w-4 h-4 ml-1"></i>
+          </button>
+        </div>
+
+        <!-- Service 5 -->
+        <div class="bg-white p-8 rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-800 flex items-center justify-center mb-6 group-hover:bg-brand-800 group-hover:text-white transition-colors">
+              <i data-lucide="cpu" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">E-Waste Safe Disposal</h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-6">Safe collection of old electronics, laptops, cables, batteries, and appliances with certified eco-friendly dismantling.</p>
+          </div>
+          <button onclick="openServiceModal('E-Waste Safe Disposal')" class="text-xs font-bold text-brand-800 uppercase tracking-wider flex items-center group-hover:translate-x-1 transition-transform">
+            Learn More & Schedule <i data-lucide="chevron-right" class="w-4 h-4 ml-1"></i>
+          </button>
+        </div>
+
+        <!-- Service 6 -->
+        <div class="bg-white p-8 rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-800 flex items-center justify-center mb-6 group-hover:bg-brand-800 group-hover:text-white transition-colors">
+              <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">School & Community Workshops</h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-6">Interactive awareness drives, zero-waste school drives, and RWA training sessions for sustainable living habits.</p>
+          </div>
+          <button onclick="openServiceModal('Community Awareness Workshops')" class="text-xs font-bold text-brand-800 uppercase tracking-wider flex items-center group-hover:translate-x-1 transition-transform">
+            Learn More & Schedule <i data-lucide="chevron-right" class="w-4 h-4 ml-1"></i>
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section id="how-it-works" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-brand-700 bg-brand-50 border border-brand-200 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Simple 4-Step Process</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3 tracking-tight">How EcoLoop Works</h2>
+        <p class="text-slate-600 text-base mt-3">Seamless, transparent, and designed for maximum eco-efficiency.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 relative">
+        
+        <!-- Step 1 -->
+        <div class="bg-slate-50 p-6 rounded-3xl border border-slate-200 relative flex flex-col items-center text-center group hover:bg-brand-50/50 transition-all">
+          <div class="w-12 h-12 rounded-2xl bg-brand-800 text-white font-extrabold text-lg flex items-center justify-center mb-6 shadow-md">1</div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Schedule Pickup</h3>
+          <p class="text-slate-600 text-xs sm:text-sm">Book via our website or quick WhatsApp line. Choose your preferred day and waste category.</p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="bg-slate-50 p-6 rounded-3xl border border-slate-200 relative flex flex-col items-center text-center group hover:bg-brand-50/50 transition-all">
+          <div class="w-12 h-12 rounded-2xl bg-brand-800 text-white font-extrabold text-lg flex items-center justify-center mb-6 shadow-md">2</div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">We Collect</h3>
+          <p class="text-slate-600 text-xs sm:text-sm">Our trained eco-pickers arrive at your doorstep with verified weighing equipment and dedicated vehicles.</p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="bg-slate-50 p-6 rounded-3xl border border-slate-200 relative flex flex-col items-center text-center group hover:bg-brand-50/50 transition-all">
+          <div class="w-12 h-12 rounded-2xl bg-brand-800 text-white font-extrabold text-lg flex items-center justify-center mb-6 shadow-md">3</div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Proper Segregation</h3>
+          <p class="text-slate-600 text-xs sm:text-sm">Waste is sorted at our local material recovery facility into compostables, plastics, metals & paper.</p>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="bg-slate-50 p-6 rounded-3xl border border-slate-200 relative flex flex-col items-center text-center group hover:bg-brand-50/50 transition-all">
+          <div class="w-12 h-12 rounded-2xl bg-brand-800 text-white font-extrabold text-lg flex items-center justify-center mb-6 shadow-md">4</div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Recycled & Processed</h3>
+          <p class="text-slate-600 text-xs sm:text-sm">Recyclables are sent to certified recycling plants, wet waste into organic compost, minimizing landfill impact.</p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Segregation Guide Section -->
+  <section id="segregation" class="py-16 bg-slate-900 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-brand-300 bg-brand-900/80 border border-brand-700 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Quick Reference</span>
+        <h2 class="text-3xl font-extrabold mt-3 tracking-tight">Interactive Segregation Guide</h2>
+        <p class="text-slate-400 text-sm mt-2">Segregation at source is 90% of the recycling battle! Click a category to see what goes where.</p>
+      </div>
+
+      <!-- Tab Buttons -->
+      <div class="flex flex-wrap justify-center gap-3 mb-8" id="segregation-tabs">
+        <button onclick="switchSegTab('wet')" id="tab-wet" class="seg-tab px-5 py-2.5 rounded-xl font-bold text-sm bg-brand-800 text-white transition-all">
+          🍃 Wet Waste (Organic)
+        </button>
+        <button onclick="switchSegTab('dry')" id="tab-dry" class="seg-tab px-5 py-2.5 rounded-xl font-bold text-sm bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">
+          📄 Dry Recyclables
+        </button>
+        <button onclick="switchSegTab('ewaste')" id="tab-ewaste" class="seg-tab px-5 py-2.5 rounded-xl font-bold text-sm bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">
+          🔌 E-Waste
+        </button>
+        <button onclick="switchSegTab('hazardous')" id="tab-hazardous" class="seg-tab px-5 py-2.5 rounded-xl font-bold text-sm bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">
+          ⚠️ Domestic Hazardous
+        </button>
+      </div>
+
+      <!-- Segregation Content Box -->
+      <div class="bg-slate-850 p-8 rounded-3xl border border-slate-800 max-w-4xl mx-auto min-h-[220px]" id="segregation-content">
+        <!-- JS will populate content based on tab -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Why Choose EcoLoop Section -->
+  <section class="py-20 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <div class="lg:col-span-6 space-y-6">
+          <span class="text-brand-700 bg-brand-100 border border-brand-200 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Why Choose EcoLoop</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Built for Reliability, Trust, and Real Community Impact</h2>
+          <p class="text-slate-600 leading-relaxed">
+            Unlike informal waste dumping, EcoLoop provides organized, tech-enabled collection routines, transparent tracking, and eco-friendly processing standards.
+          </p>
+
+          <div class="space-y-4">
+            
+            <div class="flex items-start gap-4">
+              <div class="w-8 h-8 rounded-xl bg-brand-100 text-brand-800 flex items-center justify-center shrink-0 mt-1">
+                <i data-lucide="check" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-slate-900">Reliable & Timely Collection</h4>
+                <p class="text-xs sm:text-sm text-slate-600">Fixed pickup slots for households and businesses so waste never piles up.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-8 h-8 rounded-xl bg-brand-100 text-brand-800 flex items-center justify-center shrink-0 mt-1">
+                <i data-lucide="check" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-slate-900">Zero-Landfill Commitment</h4>
+                <p class="text-xs sm:text-sm text-slate-600">Maximized material recovery ensuring minimal waste ends up in city dumping grounds.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-8 h-8 rounded-xl bg-brand-100 text-brand-800 flex items-center justify-center shrink-0 mt-1">
+                <i data-lucide="check" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-slate-900">Affordable Plans for RWAs & Shops</h4>
+                <p class="text-xs sm:text-sm text-slate-600">Cost-effective monthly subscription models designed for Indian societies & local commercial zones.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Interactive Waste Calculator Widget -->
+        <div class="lg:col-span-6">
+          <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-xl relative overflow-hidden">
+            <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-100">
+              <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                <i data-lucide="calculator" class="w-5 h-5 text-brand-600"></i>
+                <span>Eco Impact Calculator</span>
+              </h3>
+              <span class="text-xs text-slate-500">Estimate your RWA/Household monthly savings</span>
+            </div>
+
+            <div class="space-y-5">
+              <div>
+                <div class="flex justify-between text-xs font-bold text-slate-700 mb-2">
+                  <span>Number of Households / Commercial Units:</span>
+                  <span id="calc-units-val" class="text-brand-800 font-extrabold text-sm">25 Units</span>
+                </div>
+                <input type="range" id="calc-units" min="1" max="200" value="25" class="w-full accent-brand-800 cursor-pointer" oninput="updateImpactCalc()">
+              </div>
+
+              <div class="grid grid-cols-2 gap-4 pt-2">
+                <div class="bg-brand-50 p-4 rounded-2xl border border-brand-100 text-center">
+                  <p class="text-xs font-semibold text-brand-800 uppercase tracking-wider">Landfill Diverted</p>
+                  <p class="text-2xl font-black text-brand-900 mt-1" id="calc-waste-diverted">750 kg</p>
+                  <p class="text-[10px] text-slate-500 mt-1">Estimated / Month</p>
+                </div>
+                <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-100 text-center">
+                  <p class="text-xs font-semibold text-emerald-800 uppercase tracking-wider">CO₂ Saved</p>
+                  <p class="text-2xl font-black text-emerald-900 mt-1" id="calc-co2-saved">1,125 kg</p>
+                  <p class="text-[10px] text-slate-500 mt-1">Carbon Offset</p>
+                </div>
+              </div>
+
+              <a href="#pickup" class="w-full inline-flex items-center justify-center py-3 rounded-xl font-bold text-white bg-brand-800 hover:bg-brand-900 transition-all text-sm">
+                Get Customized RWA Proposal
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Impact Counter Dashboard Section -->
+  <section id="impact" class="py-20 gradient-bg text-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="bg-white/10 text-brand-200 border border-white/20 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Real Community Impact</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold mt-3 tracking-tight">EcoLoop Impact Dashboard</h2>
+        <p class="text-brand-100 text-sm sm:text-base mt-2">Customizable metrics reflecting our ongoing efforts in local waste reduction.</p>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+        
+        <div class="bg-white/10 backdrop-blur-md p-6 rounded-3xl border border-white/10">
+          <p class="text-3xl sm:text-4xl lg:text-5xl font-black text-white" id="counter-1">25,000+</p>
+          <p class="text-xs sm:text-sm font-semibold text-brand-200 mt-2">Kg Waste Collected</p>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-md p-6 rounded-3xl border border-white/10">
+          <p class="text-3xl sm:text-4xl lg:text-5xl font-black text-white" id="counter-2">1,200+</p>
+          <p class="text-xs sm:text-sm font-semibold text-brand-200 mt-2">Households & Businesses</p>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-md p-6 rounded-3xl border border-white/10">
+          <p class="text-3xl sm:text-4xl lg:text-5xl font-black text-white" id="counter-3">88%</p>
+          <p class="text-xs sm:text-sm font-semibold text-brand-200 mt-2">Recycling Recovery Rate</p>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-md p-6 rounded-3xl border border-white/10">
+          <p class="text-3xl sm:text-4xl lg:text-5xl font-black text-white" id="counter-4">45+</p>
+          <p class="text-xs sm:text-sm font-semibold text-brand-200 mt-2">Clean-Up Drives Conducted</p>
+        </div>
+
+      </div>
+
+      <p class="text-center text-xs text-brand-200/80 mt-8 italic">* Statistics updated monthly as launch operations expand across sectors.</p>
+
+    </div>
+  </section>
+
+  <!-- Community Section -->
+  <section id="community" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-brand-700 bg-brand-50 border border-brand-200 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Grassroots Initiatives</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3 tracking-tight">Community Green Campaigns</h2>
+        <p class="text-slate-600 text-base mt-2">Clean-up drives, school awareness programs, and neighborhood eco-pledges.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Drive Card 1 -->
+        <div class="bg-slate-50 rounded-3xl overflow-hidden border border-slate-200 hover:shadow-lg transition-all flex flex-col justify-between">
+          <div class="p-6">
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 bg-emerald-100 text-emerald-800 rounded-full">Upcoming Event</span>
+            <h3 class="text-xl font-bold text-slate-900 mt-3 mb-2">Sunday Market Clean-Up Drive</h3>
+            <p class="text-xs text-slate-500 mb-4 flex items-center gap-1.5"><i data-lucide="calendar" class="w-4 h-4"></i> This Sunday • 7:00 AM - 9:30 AM</p>
+            <p class="text-slate-600 text-sm">Join local volunteers to clean and organize waste segregation at our local vegetable and commercial market yard.</p>
+          </div>
+          <div class="p-6 pt-0">
+            <button onclick="openVolunteerModal('Sunday Market Clean-Up Drive')" class="w-full py-2.5 rounded-xl border border-brand-800 text-brand-800 font-bold text-xs hover:bg-brand-800 hover:text-white transition-all">
+              Register as Volunteer
+            </button>
+          </div>
+        </div>
+
+        <!-- Drive Card 2 -->
+        <div class="bg-slate-50 rounded-3xl overflow-hidden border border-slate-200 hover:shadow-lg transition-all flex flex-col justify-between">
+          <div class="p-6">
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 bg-blue-100 text-blue-800 rounded-full">School Outreach</span>
+            <h3 class="text-xl font-bold text-slate-900 mt-3 mb-2">Little Green Champions Workshop</h3>
+            <p class="text-xs text-slate-500 mb-4 flex items-center gap-1.5"><i data-lucide="map-pin" class="w-4 h-4"></i> Local Primary & High Schools</p>
+            <p class="text-slate-600 text-sm">Teaching school students fun, interactive segregation games and plastic reduction habits for zero-waste campuses.</p>
+          </div>
+          <div class="p-6 pt-0">
+            <button onclick="openVolunteerModal('School Outreach Program')" class="w-full py-2.5 rounded-xl border border-brand-800 text-brand-800 font-bold text-xs hover:bg-brand-800 hover:text-white transition-all">
+              Invite to Your School
+            </button>
+          </div>
+        </div>
+
+        <!-- Drive Card 3 -->
+        <div class="bg-slate-50 rounded-3xl overflow-hidden border border-slate-200 hover:shadow-lg transition-all flex flex-col justify-between">
+          <div class="p-6">
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 bg-purple-100 text-purple-800 rounded-full">RWA Partnership</span>
+            <h3 class="text-xl font-bold text-slate-900 mt-3 mb-2">Zero-Landfill Society Pledge</h3>
+            <p class="text-xs text-slate-500 mb-4 flex items-center gap-1.5"><i data-lucide="award" class="w-4 h-4"></i> Housing Societies & RWAs</p>
+            <p class="text-slate-600 text-sm">Help your residential society earn EcoLoop's "Green Star Society" certification with 100% wet waste composting.</p>
+          </div>
+          <div class="p-6 pt-0">
+            <button onclick="openVolunteerModal('Zero-Landfill Society Pledge')" class="w-full py-2.5 rounded-xl border border-brand-800 text-brand-800 font-bold text-xs hover:bg-brand-800 hover:text-white transition-all">
+              Enrol Your Society
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Contact / Book a Pickup Form Section -->
+  <section id="pickup" class="py-20 bg-slate-50 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="max-w-3xl mx-auto bg-white rounded-3xl p-8 sm:p-12 shadow-xl border border-slate-200">
+        
+        <div class="text-center mb-8">
+          <span class="text-brand-700 bg-brand-50 border border-brand-200 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Book Pickup or Contact</span>
+          <h2 class="text-3xl font-extrabold text-slate-900 mt-3">Schedule Waste Pickup</h2>
+          <p class="text-slate-600 text-sm mt-1">Fill out the quick form below or use instant WhatsApp booking.</p>
+        </div>
+
+        <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-5">
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Full Name *</label>
+              <input type="text" id="form-name" required placeholder="e.g. Rahul Sharma" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-600 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Phone Number (+91) *</label>
+              <input type="tel" id="form-phone" required pattern="[0-9]{10}" placeholder="9876543210" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-600 text-sm">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Email Address</label>
+              <input type="email" id="form-email" placeholder="rahul@example.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-600 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Location / Sector / City *</label>
+              <input type="text" id="form-location" required placeholder="e.g. Sector 14, Urban Estate" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-600 text-sm">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Type of Waste *</label>
+              <select id="form-waste-type" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-600 text-sm bg-white">
+                <option value="">Select Waste Category</option>
+                <option value="Household (Segregated Wet/Dry)">Household (Segregated Wet/Dry)</option>
+                <option value="Commercial / Shop Waste">Commercial / Shop Waste</option>
+                <option value="E-Waste (Electronics/Batteries)">E-Waste (Electronics/Batteries)</option>
+                <option value="Bulk Dry Recyclables">Bulk Dry Recyclables (Paper/Plastics)</option>
+                <option value="RWA Community Bulk Waste">RWA / Society Bulk Drive</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Preferred Date *</label>
+              <input type="date" id="form-date" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-600 text-sm bg-white">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Notes or Special Requirements</label>
+            <textarea id="form-notes" rows="3" placeholder="Approx quantity, landmark, or convenient time slot..." class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-600 text-sm"></textarea>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-4 pt-2">
+            <button type="submit" class="flex-1 py-4 bg-brand-800 hover:bg-brand-900 text-white font-bold rounded-xl shadow-lg shadow-brand-900/20 transition-all text-sm flex items-center justify-center gap-2">
+              <i data-lucide="check-circle-2" class="w-5 h-5"></i> Submit Booking Request
+            </button>
+            <button type="button" onclick="triggerWhatsAppBooking()" class="sm:w-auto px-6 py-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-md transition-all text-sm flex items-center justify-center gap-2">
+              <i data-lucide="message-square" class="w-5 h-5"></i> Book via WhatsApp
+            </button>
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Social Media Branding Hub Section -->
+  <section id="branding-hub" class="py-20 bg-slate-900 text-white border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-emerald-400 bg-emerald-950 border border-emerald-800 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Startup Marketing Toolkit</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold mt-3 tracking-tight">EcoLoop Social Branding Hub</h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-2">Consistent branding across Instagram & Facebook designed for community engagement.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        
+        <!-- Left: Brand Identity Cards & Copies -->
+        <div class="lg:col-span-5 space-y-6">
+          
+          <!-- Instagram Bio Card -->
+          <div class="bg-slate-850 p-6 rounded-3xl border border-slate-800 space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2 text-pink-400 font-bold text-sm">
+                <i data-lucide="instagram" class="w-5 h-5"></i> Instagram Profile & Bio
+              </div>
+              <span class="text-[10px] bg-pink-500/10 text-pink-300 border border-pink-500/20 px-2 py-0.5 rounded font-mono">Suggested Handles</span>
+            </div>
+
+            <!-- Handle Selector -->
+            <div class="flex flex-wrap gap-2 text-xs font-mono">
+              <span onclick="copyToClipboard('@ecoloop.in')" class="cursor-pointer bg-slate-800 hover:bg-slate-700 text-brand-300 px-2.5 py-1 rounded-lg border border-slate-700 transition-colors">@ecoloop.in</span>
+              <span onclick="copyToClipboard('@ecoloop')" class="cursor-pointer bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded-lg border border-slate-700 transition-colors">@ecoloop</span>
+              <span onclick="copyToClipboard('@ecoloopwaste')" class="cursor-pointer bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded-lg border border-slate-700 transition-colors">@ecoloopwaste</span>
+              <span onclick="copyToClipboard('@ecoloop.green')" class="cursor-pointer bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded-lg border border-slate-700 transition-colors">@ecoloop.green</span>
+            </div>
+
+            <!-- IG Bio Box -->
+            <div class="bg-slate-900 p-4 rounded-2xl border border-slate-800 text-xs font-sans space-y-1 relative group">
+              <p class="font-bold text-white">EcoLoop | Waste Management</p>
+              <p class="text-slate-300">♻️ Smart Waste Solutions</p>
+              <p class="text-slate-300">🌱 Cleaner Communities. Greener Future.</p>
+              <p class="text-slate-300">🚛 Collection • Segregation • Recycling</p>
+              <p class="text-slate-300">📍 Serving our local community</p>
+              <p class="text-brand-400 font-medium">📩 Book a pickup ↓</p>
+              <p class="text-blue-400 underline pt-1">ecoloop.in/pickup</p>
+
+              <button onclick="copyToClipboard('♻️ Smart Waste Solutions\n🌱 Cleaner Communities. Greener Future.\n🚛 Collection • Segregation • Recycling\n📍 Serving our local community\n📩 Book a pickup ↓\necoloop.in/pickup')" class="absolute top-3 right-3 bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded text-[10px] font-bold border border-slate-700 transition-colors">
+                Copy Bio
+              </button>
+            </div>
+          </div>
+
+          <!-- Facebook Page Brand Card -->
+          <div class="bg-slate-850 p-6 rounded-3xl border border-slate-800 space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2 text-blue-400 font-bold text-sm">
+                <i data-lucide="facebook" class="w-5 h-5"></i> Facebook Page Branding
+              </div>
+            </div>
+
+            <div class="bg-slate-900 p-4 rounded-2xl border border-slate-800 text-xs space-y-2">
+              <p class="text-slate-400 font-mono text-[10px] uppercase">Page Name:</p>
+              <p class="font-bold text-white text-sm">EcoLoop – Waste Management & Recycling</p>
+              <p class="text-slate-400 font-mono text-[10px] uppercase pt-2">About / Description:</p>
+              <p class="text-slate-300 leading-relaxed">
+                EcoLoop provides practical waste-management and recycling solutions for households, businesses and communities. Our goal is simple: reduce waste, encourage responsible recycling and create cleaner, greener communities.
+              </p>
+              <button onclick="copyToClipboard('EcoLoop provides practical waste-management and recycling solutions for households, businesses and communities. Our goal is simple: reduce waste, encourage responsible recycling and create cleaner, greener communities.')" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1 rounded text-[10px] font-bold border border-slate-700 transition-colors mt-2">
+                Copy FB Description
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right: Interactive Social Media Post Generator & Previewer -->
+        <div class="lg:col-span-7">
+          <div class="bg-slate-850 p-6 sm:p-8 rounded-3xl border border-slate-800 space-y-6">
+            
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                  <i data-lucide="layout-grid" class="w-5 h-5 text-emerald-400"></i>
+                  <span>Social Content Studio & Previewer</span>
+                </h3>
+                <p class="text-xs text-slate-400 mt-0.5">Select a content theme to preview realistic EcoLoop post graphics & copy.</p>
+              </div>
+              <div class="flex gap-2">
+                <button onclick="cycleSocialPost(-1)" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors">
+                  <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                </button>
+                <button onclick="cycleSocialPost(1)" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors">
+                  <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Preview Card Mockup -->
+            <div class="bg-white text-slate-900 rounded-3xl p-6 border border-slate-200 shadow-2xl relative space-y-4" id="social-post-preview">
+              <!-- Rendered via JavaScript -->
+            </div>
+
+            <!-- Copy Post Content Action -->
+            <div class="flex justify-between items-center bg-slate-900 p-4 rounded-2xl border border-slate-800 text-xs">
+              <span class="text-slate-400" id="social-post-counter">Post 1 of 5</span>
+              <button onclick="copyCurrentPostCaption()" class="bg-brand-800 hover:bg-brand-900 text-white px-4 py-2 rounded-xl font-bold transition-all flex items-center gap-1.5">
+                <i data-lucide="copy" class="w-4 h-4"></i> Copy Post Caption & Hashtags
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-slate-400 text-sm py-16 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-slate-850">
+        
+        <!-- Brand Info -->
+        <div class="lg:col-span-2 space-y-4">
+          <div class="flex items-center gap-2">
+            <div class="w-9 h-9 rounded-xl bg-brand-800 flex items-center justify-center text-white font-bold">
+              <i data-lucide="recycle" class="w-5 h-5"></i>
+            </div>
+            <span class="text-2xl font-extrabold text-white tracking-tight">Eco<span class="text-brand-500">Loop</span></span>
+          </div>
+          <p class="text-xs text-slate-400 max-w-sm leading-relaxed">
+            Waste Less. Live Green. EcoLoop provides door-to-door collection, proper segregation, and certified recycling solutions for sustainable Indian communities.
+          </p>
+          <div class="flex gap-3 text-slate-400 pt-2">
+            <a href="#" class="w-8 h-8 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center hover:text-white hover:bg-slate-800 transition-colors"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+            <a href="#" class="w-8 h-8 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center hover:text-white hover:bg-slate-800 transition-colors"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+            <a href="#" class="w-8 h-8 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center hover:text-white hover:bg-slate-800 transition-colors"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
+            <a href="#" class="w-8 h-8 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center hover:text-white hover:bg-slate-800 transition-colors"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="space-y-3">
+          <p class="text-xs font-bold uppercase tracking-wider text-white">Quick Links</p>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#about" class="hover:text-white transition-colors">About Us</a></li>
+            <li><a href="#services" class="hover:text-white transition-colors">Our Services</a></li>
+            <li><a href="#how-it-works" class="hover:text-white transition-colors">How It Works</a></li>
+            <li><a href="#segregation" class="hover:text-white transition-colors">Segregation Guide</a></li>
+            <li><a href="#impact" class="hover:text-white transition-colors">Impact Dashboard</a></li>
+          </ul>
+        </div>
+
+        <!-- Solutions -->
+        <div class="space-y-3">
+          <p class="text-xs font-bold uppercase tracking-wider text-white">Solutions</p>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#pickup" class="hover:text-white transition-colors">Residential Pickup</a></li>
+            <li><a href="#pickup" class="hover:text-white transition-colors">Commercial & Shops</a></li>
+            <li><a href="#pickup" class="hover:text-white transition-colors">E-Waste Safe Disposal</a></li>
+            <li><a href="#community" class="hover:text-white transition-colors">RWA Green Drives</a></li>
+            <li><a href="#branding-hub" class="hover:text-white transition-colors">Social Branding Kit</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact & Newsletter -->
+        <div class="space-y-3">
+          <p class="text-xs font-bold uppercase tracking-wider text-white">Stay Updated</p>
+          <p class="text-xs text-slate-400">Subscribe for local green clean-up announcements.</p>
+          <div class="flex gap-2">
+            <input type="email" placeholder="Your email..." class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-500 w-full">
+            <button onclick="alert('Thank you for subscribing to EcoLoop Updates!')" class="bg-brand-800 hover:bg-brand-700 text-white px-3 py-2 rounded-xl text-xs font-bold shrink-0">Join</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <p>© 2026 EcoLoop Environmental Solutions Pvt. Ltd. All rights reserved.</p>
+        <p class="flex items-center gap-1">Made with <i data-lucide="heart" class="w-3.5 h-3.5 text-red-500 fill-red-500"></i> for cleaner Indian communities.</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Action Button -->
+  <a href="https://wa.me/919876543210?text=Hi%20EcoLoop!%20I%20would%20like%20to%20book%20a%20waste%20pickup." target="_blank" class="fixed bottom-6 right-6 z-50 bg-emerald-500 hover:bg-emerald-600 text-white p-4 rounded-full shadow-2xl flex items-center justify-center transition-all hover:scale-110 group" aria-label="Book via WhatsApp">
+    <i data-lucide="message-circle" class="w-6 h-6"></i>
+    <span class="max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-xs transition-all duration-300 ease-in-out text-xs font-bold ml-0 group-hover:ml-2">Quick WhatsApp Booking</span>
+  </a>
+
+  <!-- Modals Structure -->
+  <!-- Service Modal -->
+  <div id="service-modal" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-8 shadow-2xl relative space-y-4">
+      <button onclick="closeServiceModal()" class="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-600 rounded-full">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div class="w-12 h-12 rounded-2xl bg-brand-100 text-brand-800 flex items-center justify-center">
+        <i data-lucide="check-circle" class="w-6 h-6"></i>
+      </div>
+      <h3 class="text-xl font-bold text-slate-900" id="modal-title">Service Details</h3>
+      <p class="text-sm text-slate-600 leading-relaxed" id="modal-desc">Detailed explanation of our service process and scheduling terms.</p>
+      <div class="pt-4 border-t border-slate-100 flex gap-3">
+        <a href="#pickup" onclick="closeServiceModal()" class="flex-1 text-center py-3 bg-brand-800 hover:bg-brand-900 text-white font-bold rounded-xl text-sm">Schedule Now</a>
+        <button onclick="closeServiceModal()" class="px-5 py-3 border border-slate-200 text-slate-600 font-bold rounded-xl text-sm">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Initialize Lucide Icons
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      initSegregationGuide();
+      initSocialPostStudio();
+    });
+
+    // Mobile Menu Toggle
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Segregation Guide Logic
+    const segregationData = {
+      wet: {
+        title: "🍃 Wet Waste (Organic / Biodegradable)",
+        binColor: "Green Bin",
+        items: ["Kitchen waste, vegetable scraps, fruit peels", "Leftover food, tea leaves, coffee grounds", "Eggshells, bones, garden leaves", "Soiled paper tissues (in small quantities)"],
+        instructions: "Do not put plastic wrappers or milk pouches in wet waste. Keep in green bins for organic composting."
+      },
+      dry: {
+        title: "📄 Dry Recyclables (Paper, Plastic, Metal, Glass)",
+        binColor: "Blue Bin",
+        items: ["Clean plastic bottles, containers, milk pouches", "Cardboard boxes, old newspapers, magazines", "Metal cans, foil packaging", "Rinsed glass jars and beverage bottles"],
+        instructions: "Rinse food residue from plastic containers before disposal to prevent odor and facilitate recycling."
+      },
+      ewaste: {
+        title: "🔌 E-Waste (Electronic Waste)",
+        binColor: "Dedicated E-Box",
+        items: ["Old smartphones, chargers, headphones", "Laptops, PC circuit boards, broken cables", "Batteries, tube lights, extension cords", "Defunct home appliances"],
+        instructions: "Keep separate in a dry box. EcoLoop sends e-waste directly to state-authorized dismantling partners."
+      },
+      hazardous: {
+        title: "⚠️ Domestic Hazardous Waste",
+        binColor: "Red / Dark Bin",
+        items: ["Expired medicines, pill strips", "Used syringes, sanitary waste, diapers", "Pesticide cans, paint tins, cleaning chemicals", "Mercury thermometers"],
+        instructions: "Wrap sanitary waste securely in paper. Place hazardous items in marked bags for safe high-temp incineration."
+      }
+    };
+
+    function switchSegTab(tabKey) {
+      document.querySelectorAll('.seg-tab').forEach(btn => {
+        btn.classList.remove('bg-brand-800', 'text-white');
+        btn.classList.add('bg-slate-800', 'text-slate-300');
+      });
+
+      const activeBtn = document.getElementById(`tab-${tabKey}`);
+      if(activeBtn) {
+        activeBtn.classList.remove('bg-slate-800', 'text-slate-300');
+        activeBtn.classList.add('bg-brand-800', 'text-white');
+      }
+
+      const data = segregationData[tabKey];
+      const container = document.getElementById('segregation-content');
+      
+      container.innerHTML = `
+        <div class="space-y-4 animate-fadeIn">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <h3 class="text-xl font-bold text-white">${data.title}</h3>
+            <span class="text-xs font-bold px-3 py-1 bg-brand-900/90 text-brand-300 rounded-full border border-brand-700">${data.binColor}</span>
+          </div>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-slate-300">
+            ${data.items.map(item => `<li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-400 shrink-0"></i> ${item}</li>`).join('')}
+          </ul>
+          <p class="text-xs text-amber-300 bg-amber-950/60 p-3 rounded-xl border border-amber-800/60 mt-4">
+            📌 <strong>Eco Tip:</strong> ${data.instructions}
+          </p>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    function initSegregationGuide() {
+      switchSegTab('wet');
+    }
+
+    // Impact Calculator Logic
+    function updateImpactCalc() {
+      const units = parseInt(document.getElementById('calc-units').value);
+      document.getElementById('calc-units-val').innerText = `${units} ${units === 1 ? 'Unit' : 'Units'}`;
+      
+      const wasteDivertedKg = units * 30; // approx 30kg dry/wet waste managed monthly per unit
+      const co2OffsetKg = Math.round(wasteDivertedKg * 1.5);
+
+      document.getElementById('calc-waste-diverted').innerText = `${wasteDivertedKg.toLocaleString()} kg`;
+      document.getElementById('calc-co2-saved').innerText = `${co2OffsetKg.toLocaleString()} kg`;
+    }
+
+    // Social Media Posts Studio Data & Logic
+    const socialPosts = [
+      {
+        tag: "Waste Segregation Tip",
+        headline: "Simple 2-Bin Habit for a Cleaner Home ♻️",
+        body: "Did you know that 60% of domestic municipal waste can be composted right at home or in society plants? Keep Wet (Green) and Dry (Blue) separated before pickup!",
+        hashtags: "#EcoLoop #WasteSegregation #ZeroLandfill #CleanIndia #GreenLiving",
+        bgColor: "from-brand-900 to-emerald-800"
+      },
+      {
+        tag: "Before & After Clean-Up",
+        headline: "Restoring Our Local Market Area 🧹✨",
+        body: "Our volunteers collected 180kg of unsegregated plastic and organic waste from the Sunday Market yard! All plastics are now safely headed for recovery.",
+        hashtags: "#CleanUpDrive #CommunityAction #EcoLoop #LocalGreen #CleanNeighborhoods",
+        bgColor: "from-emerald-900 to-teal-800"
+      },
+      {
+        tag: "E-Waste Awareness",
+        headline: "Don't Throw Old Phones in the Regular Trash! 📱⚠️",
+        body: "Old electronics leak harmful heavy metals into local groundwater when dumped in landfills. Schedule an EcoLoop safe e-waste pickup today!",
+        hashtags: "#EWasteRecycling #EcoLoop #SafeDisposal #GreenTech #RecycleElectronics",
+        bgColor: "from-slate-900 to-indigo-950"
+      },
+      {
+        tag: "Did You Know? Eco Fact",
+        headline: "1 Plastic Bottle takes 450 Years to Decompose 🍼",
+        body: "When you hand over your plastic bottles to EcoLoop, they get recycled into new textile fibers and eco-bricks instead of clogging ocean drains.",
+        hashtags: "#EcoFacts #PlasticFree #RecyclingMatters #EcoLoop #Sustainability",
+        bgColor: "from-teal-900 to-brand-900"
+      },
+      {
+        tag: "RWA & Community Spotlight",
+        headline: "Congrats to Sector 14 RWA - Our New Green Champion! 🏆",
+        body: "100% door-to-door segregation achieved across 120 flats! Thank you for partnering with EcoLoop for a zero-landfill society.",
+        hashtags: "#GreenSociety #RWAPartnership #EcoLoop #CommunityImpact #ZeroWasteIndia",
+        bgColor: "from-green-900 to-emerald-950"
+      }
+    ];
+
+    let currentPostIdx = 0;
+
+    function renderSocialPost() {
+      const post = socialPosts[currentPostIdx];
+      const container = document.getElementById('social-post-preview');
+      const counter = document.getElementById('social-post-counter');
+
+      counter.innerText = `Post Template ${currentPostIdx + 1} of ${socialPosts.length}`;
+
+      container.innerHTML = `
+        <div class="bg-gradient-to-br ${post.bgColor} text-white p-6 sm:p-8 rounded-2xl relative overflow-hidden shadow-inner">
+          <div class="flex items-center justify-between mb-6">
+            <div class="flex items-center gap-2">
+              <div class="w-7 h-7 rounded-lg bg-white/20 backdrop-blur flex items-center justify-center font-bold text-xs">
+                ♻️
+              </div>
+              <span class="font-extrabold text-sm tracking-tight">EcoLoop Official</span>
+            </div>
+            <span class="text-[10px] font-bold uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-full backdrop-blur border border-white/20">
+              ${post.tag}
+            </span>
+          </div>
+
+          <div class="space-y-3 my-6">
+            <h4 class="text-xl sm:text-2xl font-black leading-tight">${post.headline}</h4>
+            <p class="text-xs sm:text-sm text-brand-100/90 leading-relaxed">${post.body}</p>
+          </div>
+
+          <div class="pt-4 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-brand-200">
+            <span>${post.hashtags}</span>
+            <span class="font-sans font-bold text-xs bg-white text-slate-900 px-3 py-1 rounded-lg">EcoLoop.in</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function cycleSocialPost(dir) {
+      currentPostIdx = (currentPostIdx + dir + socialPosts.length) % socialPosts.length;
+      renderSocialPost();
+    }
+
+    function initSocialPostStudio() {
+      renderSocialPost();
+    }
+
+    function copyCurrentPostCaption() {
+      const post = socialPosts[currentPostIdx];
+      const fullText = `${post.headline}\n\n${post.body}\n\n${post.hashtags}\n\nBook your waste pickup at ecoloop.in!`;
+      copyToClipboard(fullText);
+    }
+
+    function copyToClipboard(text) {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text);
+      } else {
+        const input = document.createElement('textarea');
+        input.value = text;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand('copy');
+        document.body.removeChild(input);
+      }
+      alert('Copied to clipboard!');
+    }
+
+    // Modal Helpers
+    function openServiceModal(serviceName) {
+      document.getElementById('modal-title').innerText = serviceName;
+      document.getElementById('modal-desc').innerText = `You are scheduling an inquiry for ${serviceName}. EcoLoop provides dedicated teams, certified recycling workflows, and doorstep convenience for this service.`;
+      const modal = document.getElementById('service-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeServiceModal() {
+      const modal = document.getElementById('service-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openVolunteerModal(campaignName) {
+      openServiceModal(`Community Registration: ${campaignName}`);
+    }
+
+    // Booking Logic
+    function handleBookingSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('form-name').value;
+      const wasteType = document.getElementById('form-waste-type').value;
+      const date = document.getElementById('form-date').value;
+
+      alert(`Thank you, ${name}! Your pickup request for ${wasteType} on ${date} has been received. Our EcoLoop field supervisor will call you shortly to confirm timing.`);
+      document.getElementById('booking-form').reset();
+    }
+
+    function triggerWhatsAppBooking() {
+      const name = document.getElementById('form-name').value || 'Customer';
+      const waste = document.getElementById('form-waste-type').value || 'General Waste';
+      const location = document.getElementById('form-location').value || 'My Location';
+      
+      const msg = `Hi EcoLoop! My name is ${name}. I would like to schedule a pickup for: ${waste} at ${location}. Please let me know the available time slots.`;
+      window.open(`https://wa.me/919876543210?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+  </script>
+</body>
+</html>
